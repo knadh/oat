@@ -97,10 +97,12 @@ if (!('commandForElement' in HTMLButtonElement.prototype)) {
 }
 
 // Shim to prevent dialog backdrop clicks from bleeding to the element below
-// the click on touch devices.
+// the click on touch devices. Only dialogs with closedby="any" are closed,
+// matching what a backdrop click does.
 document.addEventListener('touchstart', e => {
-  if (e.target instanceof HTMLDialogElement) {
-    e.preventDefault();
-    e.target.close();
-  }
+  const dialog = e.target;
+  if (!(dialog instanceof HTMLDialogElement)) return;
+
+  e.preventDefault();
+  if (dialog.getAttribute('closedby') === 'any') dialog.close();
 }, { passive: false });
