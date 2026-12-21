@@ -60,7 +60,7 @@ class OtDropdown extends OtBase {
     if (!e.target.matches('[role="menuitem"]')) return;
 
     const idx = this.#items.indexOf(e.target);
-    const next = this.keyNav(e, idx, this.#items.length, 'ArrowUp', 'ArrowDown', true);
+    const next = this.keyNav(e, idx, this.#items, 'ArrowUp', 'ArrowDown', true);
     if (next >= 0) this.#items[next].focus();
   }
 
