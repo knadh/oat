@@ -36,7 +36,7 @@
         </label>
         <label data-field>
           Password
-          <input type="password" placeholder="••••••••" aria-describedby="pw-hint" />
+          <input type="password" autocomplete="new-password" placeholder="••••••••" aria-describedby="pw-hint" />
           <small id="pw-hint" data-hint>8 or more characters, with a number.</small>
         </label>
         <label data-field>
@@ -105,7 +105,7 @@
         <div role="tabpanel">
           <label data-field>
             New password
-            <input type="password" value="correcthorse" />
+            <input type="password" autocomplete="new-password" placeholder="••••••••" />
           </label>
           <button class="small" onclick="ot.toast('You\'ll be signed out of other devices.', 'Password changed')">Change password</button>
         </div>

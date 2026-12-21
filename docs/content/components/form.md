@@ -21,7 +21,7 @@ Form elements are styled automatically. Wrap inputs in `<label>` for proper asso
 
   <label data-field>
     Password
-    <input type="password" placeholder="Password" aria-describedby="password-hint" />
+    <input type="password" autocomplete="new-password" placeholder="Password" aria-describedby="password-hint" />
     <small id="password-hint" data-hint>This is a small hint</small>
   </label>
 
@@ -140,7 +140,7 @@ Use `aria-invalid="true"` on field containers to reveal and style error messages
 </div>
 <label data-field aria-invalid="true">
   Enter secret value
-  <input type="password" aria-invalid="true" id="new-password" aria-describedby="new-password-error" placeholder="Enter new secret" value="abcdefg"/>
+  <input type="password" autocomplete="new-password" aria-invalid="true" id="new-password" aria-describedby="new-password-error" placeholder="Enter new secret" />
   <div id="new-password-error" class="error" role="status">The value is incorrect</div>
 </label>
 </fieldset>
