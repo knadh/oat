@@ -8,6 +8,8 @@
  *
  * Attributes:
  *   value              - comma-separated initial tags
+ *   name               - submits tags with a parent <form>, one entry per tag.
+ *                        For objects, `.value` is submitted, otherwise, the display string.
  *   disabled           - disables input like a native <input>
  *
  * Properties:
@@ -29,10 +31,12 @@ const h = t => document.createElement(t);
 const label = v => (v instanceof Node ? v.textContent ?? '' : String(v)).trim();
 
 class OtTaginput extends OtBase {
-  static observedAttributes = ['disabled'];
+  static observedAttributes = ['disabled', 'name'];
+  static formAssociated = true;
 
   // Maps owned badge elements to their string or object values.
   #data = new WeakMap();
+  #internals = this.attachInternals();
 
   init() {
     this.input = this.querySelector('input');
@@ -67,10 +71,27 @@ class OtTaginput extends OtBase {
   }
 
   attributeChangedCallback() {
-    if (this.input) this.input.disabled = this.disabled;
-    this.setAttribute('aria-disabled', this.disabled);
+    const off = this.matches(':disabled');
+    if (this.input) this.input.disabled = off;
+    this.setAttribute('aria-disabled', off);
+    this.#sync();
   }
 
+  formDisabledCallback() {
+    this.attributeChangedCallback();
+  }
+
+  formResetCallback() {
+    this.value = [this.getAttribute('value') ?? ''];
+  }
+
+  // Submit one entry per tag similar to <select multiple>.
+  #sync() {
+    const name = this.getAttribute('name');
+    const fd = new FormData();
+    if (name) this.value.forEach(v => fd.append(name, v.value ?? label(v)));
+    this.#internals.setFormValue(fd);
+  }
 
   get disabled() {
     return this.hasAttribute('disabled');
@@ -152,6 +173,7 @@ class OtTaginput extends OtBase {
       this.insertBefore(t, this.input);
     }
 
+    this.#sync();
     if (!silent) this.emit('input', this.value);
   }
 
@@ -160,6 +182,7 @@ class OtTaginput extends OtBase {
     if (!this.#data.has(el) || el.parentElement !== this) return;
 
     el.remove();
+    this.#sync();
     this.emit('input', this.value);
   }
 
@@ -180,6 +203,8 @@ class OtTaginput extends OtBase {
         this.add(t, true);
       }
     });
+
+    this.#sync();
   }
 }
 

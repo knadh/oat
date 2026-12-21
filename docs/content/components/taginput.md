@@ -41,7 +41,7 @@ A suggestion item can be a plain string or an object. Attach the object to its `
 ```html
 <script>
 class Fruit {
-  constructor(id, name) { this.id = id; this.name = name; }
+  constructor(id, name) { this.value = id; this.name = name; }  // Value is submitted with forms.
   toString() { return this.name; }   // Display text
 }
 
@@ -78,8 +78,13 @@ picker.addEventListener('change', () => tags.add(picker.value));
 
 Mutate the `value` property of the component. A standard `input` event is dispatched (and bubbles) whenever a tag is added or removed.
 
+
+When placed inside a `<form>`, the a field per tag with the name `name` is sbumitted (eg: `tag=apple&tag=mmango`). For objects, `.value` is used.
+
+
+
 ```html
-<ot-taginput id="tags"><input /></ot-taginput>
+<ot-taginput id="tags" name="tags"><input /></ot-taginput>
 
 <script>
   const el = document.getElementById('tags');
@@ -106,8 +111,9 @@ Pass a DOM element or text node to `.add()` or `.value` to render it inside the 
 | `<input>`     | Child input field where the user types                                  |
 | `value`       | Comma-separated list of initial tags.                                   |
 | `disabled`    | Disables the control like a native `<input>`.                           |
+| `name`        | Form field name. Each tag is submitted as a separate entry.             |
 | `.value`      | Array of tags (strings or objects). Setting this does not emit `input`. |
 | `.disabled`   | Boolean prop for the `disabled` attribute.                              |
-| `.add(value)` | Add a string or object tag. Emits `input` unless empty or duplicate.   |
+| `.add(value)` | Add a string or object tag. Emits `input` unless empty or duplicate.    |
 | `option.data` | Optional object attached to a `<datalist>` `<option>`.                  |
 | `input` event | Dispatched (bubbles) on add/remove. `detail` is the current tag array.  |
