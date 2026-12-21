@@ -106,6 +106,8 @@ if (!('commandForElement' in HTMLButtonElement.prototype)) {
 document.addEventListener('touchstart', e => {
   if (e.target instanceof HTMLDialogElement) {
     e.preventDefault();
-    e.target.close();
+
+    // Only close when `closedby` is set properly.
+    if (e.target.getAttribute('closedby') === 'any') e.target.close();
   }
 }, { passive: false });
